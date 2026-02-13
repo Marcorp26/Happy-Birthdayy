@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #4facfe, #8e44ad);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Intro */
+    .intro {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #4facfe, #8e44ad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      animation: fadeOut 5s forwards 4s;
+    }
+
+    .intro img {
+      width: 120px;
+      border-radius: 50%;
+      animation: zoomFade 2s ease;
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    @keyframes zoomFade {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      z-index: 1000;
+    }
+
+    nav b {
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 140px 20px 80px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Card cerita */
+    .card {
+      max-width: 850px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+      padding: 40px;
+      border-radius: 25px;
+      backdrop-filter: blur(12px);
+      line-height: 1.9;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: 0.8s ease;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card p {
+      margin-top: 18px;
+      font-weight: 300;
+    }
+
+    /* Tombol keren */
+    .btn-next {
+      margin-top: 40px;
+      display: inline-block;
+      padding: 15px 40px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ffffff, #dcdcff);
+      color: #6a11cb;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transition: 0.4s ease;
+      animation: pulse 2.5s infinite;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.5); }
+      70% { box-shadow: 0 0 0 18px rgba(255,255,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro -->
+  <div class="intro">
+    <img src="img/logo.jpeg" alt="logo">
+  </div>
+
+  <!-- Navbar -->
+  <nav>
+    <b>Buat Kamu Tersayangku..</b>
+  </nav>
+
+  <!-- Cerita -->
+  <section>
+    <div class="card">
+      <h1>Selamat ulang tahun, Alifa sayang 🎉🤍</h1>
+
+      <p>
+        Hari ini tuh hari spesial banget, karena orang yang paling sering aku rinduin,
+        aku pikirin, dan aku sayang lagi nambah umur 😆
+      </p>
+
+      <p>
+        Semoga di umur yang baru ini, kamu selalu dikelilingi hal-hal baik,
+        langkahnya dimudahkan, mimpinya satu per satu tercapai,
+        dan senyumnya nggak pernah kehabisan alasan buat muncul 💖
+      </p>
+
+      <p>
+        Terima kasih karena sudah hadir di hidup aku,
+        jadi tempat cerita, tempat ketawa,
+        dan kadang jadi tempat ngambek juga 😜
+      </p>
+
+      <p>
+        Aku harap ke depannya kita bisa terus bareng,
+        tumbuh sama-sama, saling dukung,
+        dan tetap jadi “kita” 🤍✨
+      </p>
+
+      <p>
+        Selamat ulang tahun, cinta.
+        Buat aku… kamu sudah lebih dari cukup 🩵🥰🎂
+      </p>
+
+      <!-- Push Button -->
+      <a href="poto.html" class="btn-next">
+        Lihat Kenangan Kita 💕
+      </a>
+    </div>
+  </section>
+
+  <script>
+    const card = document.querySelector('.card');
+    window.addEventListener('scroll', () => {
+      const trigger = window.innerHeight * 0.6;
+      const top = card.getBoundingClientRect().top;
+      if (top < trigger) card.classList.add('show');
+    });
+  </script>
+
+</body>
+</html>
